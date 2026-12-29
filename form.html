@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inaba Investigation Archive — Формы</title>
+   <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-badge">TV</span>
+                <span class="logo-text">Inaba Archive</span>
+            </a>
+            <nav class="main-nav" aria-label="Основная навигация">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="gallery.html" class="nav-link">Галерея</a>
+                <a href="form.html" class="nav-link active">Анкета и регистрация</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1 class="page-title">Регистрация и анкета участника</h1>
+                <p class="page-subtitle">
+                    Присоединяйтесь к архиву команды расследования.
+                    Все проверки выполняются на стороне клиента (без отправки на сервер).
+                </p>
+            </div>
+        </section>
+
+        <section class="forms-section">
+            <div class="container">
+                <!-- Блок успешной отправки (скрыт до валидной отправки формы) -->
+                <div id="success-screen" class="success-card" hidden>
+                    <h2 class="success-title">Регистрация завершена!</h2>
+                    <p><strong>Имя пользователя:</strong> <span id="res-name"></span></p>
+                    <p><strong>Email:</strong> <span id="res-email"></span></p>
+                    <p><strong>Выбранная категория (Аркана):</strong> <span id="res-category"></span></p>
+                    <p class="success-note">
+                        Демонстрационный режим: данные обработаны в браузере и не сохраняются на сервере.
+                    </p>
+                    <a href="index.html" class="btn btn-dark">Вернуться на главную</a>
+                </div>
+
+                <!-- Форма 1: Регистрация пользователя -->
+                <form id="registration" class="styled-form" action="#" method="post" novalidate>
+                    <h2 class="form-heading">Форма регистрации в архиве</h2>
+
+                    <!-- Группа 1: Личные данные -->
+                    <fieldset class="form-group-box">
+                        <legend>Личные данные</legend>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label for="lastName">Фамилия <span class="req">*</span></label>
+                                <input
+                                    type="text"
+                                    id="lastName"
+                                    name="lastName"
+                                    placeholder="Например, Наруками"
+                                    minlength="2"
+                                    maxlength="30"
+                                    required
+                                >
+                                <span class="error-message" id="err-lastName" aria-live="polite"></span>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="firstName">Имя <span class="req">*</span></label>
+                                <input
+                                    type="text"
+                                    id="firstName"
+                                    name="firstName"
+                                    placeholder="Например, Ю"
+                                    minlength="2"
+                                    maxlength="30"
+                                    required
+                                >
+                                <span class="error-message" id="err-firstName" aria-live="polite"></span>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="birthDate">Дата рождения <span class="req">*</span></label>
+                                <input type="date" id="birthDate" name="birthDate" required>
+                                <span class="error-message" id="err-birthDate" aria-live="polite"></span>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="age">Возраст (12–99)</label>
+                                <input
+                                    type="number"
+                                    id="age"
+                                    name="age"
+                                    min="12"
+                                    max="99"
+                                    placeholder="17"
+                                >
+                                <span class="error-message" id="err-age" aria-live="polite"></span>
+                            </div>
+
+                            <div class="form-field form-field-full">
+                                <span class="field-label">Пол / предпочитаемое обращение</span>
+                                <div class="inline-options">
+                                    <label class="option-label">
+                                        <input type="radio" name="gender" value="male" checked> Мужской
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="gender" value="female"> Женский
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="gender" value="other"> Не указывать
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-field form-field-full">
+                                <label for="avatar">Аватар профиля (файл изображения)</label>
+                                <input type="file" id="avatar" name="avatar" accept="image/*">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Группа 2: Контактная информация -->
+                    <fieldset class="form-group-box">
+                        <legend>Контактная информация</legend>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label for="email">Электронная почта <span class="req">*</span></label>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    placeholder="name@inaba.jp"
+                                    autocomplete="email"
+                                    required
+                                >
+                                <span class="error-message" id="err-email" aria-live="polite"></span>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="phone">Номер телефона <span class="req">*</span></label>
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    name="phone"
+                                    placeholder="+7 (700) 123-45-67"
+                                    pattern="[\+0-9\s\(\)\-]{10,20}"
+                                    autocomplete="tel"
+                                    required
+                                >
+                                <span class="error-message" id="err-phone" aria-live="polite"></span>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="country">Страна проживания <span class="req">*</span></label>
+                                <select id="country" name="country" required>
+                                    <option value="">-- Выберите страну --</option>
+                                    <option value="kz">Казахстан</option>
+                                    <option value="jp">Япония</option>
+                                    <option value="ru">Россия</option>
+                                    <option value="other">Другая страна</option>
+                                </select>
+                                <span class="error-message" id="err-country" aria-live="polite"></span>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="city">Город <span class="req">*</span></label>
+                                <input
+                                    type="text"
+                                    id="city"
+                                    name="city"
+                                    placeholder="Павлодар / Инаба"
+                                    minlength="2"
+                                    maxlength="40"
+                                    required
+                                >
+                                <span class="error-message" id="err-city" aria-live="polite"></span>
+                            </div>
+
+                            <div class="form-field form-field-full">
+                                <label for="profileUrl">Ссылка на соцсеть или портфолио (необязательно)</label>
+                                <input
+                                    type="url"
+                                    id="profileUrl"
+                                    name="profileUrl"
+                                    placeholder="https://example.com"
+                                >
+                                <span class="error-message" id="err-profileUrl" aria-live="polite"></span>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Группа 3: Данные учётной записи -->
+                    <fieldset class="form-group-box">
+                        <legend>Данные учётной записи</legend>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label for="password">Пароль <span class="req">*</span></label>
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    placeholder="Минимум 8 символов, цифра и заглавная"
+                                    minlength="8"
+                                    required
+                                >
+                                <span class="error-message" id="err-password" aria-live="polite"></span>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="confirmPassword">Повторный ввод пароля <span class="req">*</span></label>
+                                <input
+                                    type="password"
+                                    id="confirmPassword"
+                                    name="confirmPassword"
+                                    placeholder="Повторите пароль"
+                                    required
+                                >
+                                <span class="error-message" id="err-confirmPassword" aria-live="polite"></span>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="arcana">Категория / Аркана <span class="req">*</span></label>
+                                <select id="arcana" name="arcana" required>
+                                    <option value="">-- Выберите аркану --</option>
+                                    <option value="Шут (Fool)">Шут (Fool)</option>
+                                    <option value="Маг (Magician)">Маг (Magician)</option>
+                                    <option value="Колесница (Chariot)">Колесница (Chariot)</option>
+                                    <option value="Жрица (Priestess)">Жрица (Priestess)</option>
+                                    <option value="Справедливость (Justice)">Справедливость (Justice)</option>
+                                </select>
+                                <span class="error-message" id="err-arcana" aria-live="polite"></span>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="favoriteCharacter">Любимый персонаж <span class="req">*</span></label>
+                                <select id="favoriteCharacter" name="favoriteCharacter" required>
+                                    <option value="">-- Выберите персонажа --</option>
+                                    <option value="Yu Narukami">Ю Наруками</option>
+                                    <option value="Yosuke Hanamura">Йосукэ Ханамура</option>
+                                    <option value="Chie Satonaka">Тиэ Сатонака</option>
+                                    <option value="Yukiko Amagi">Юкико Амаги</option>
+                                    <option value="Kanji Tatsumi">Кандзи Тацуми</option>
+                                    <option value="Naoto Shirogane">Наото Сироганэ</option>
+                                </select>
+                                <span class="error-message" id="err-favoriteCharacter" aria-live="polite"></span>
+                            </div>
+
+                            <div class="form-field form-field-full">
+                                <label class="option-label">
+                                    <input type="checkbox" id="rules" name="rules" required>
+                                    Согласен с правилами сайта <span class="req">*</span>
+                                </label>
+                                <span class="error-message" id="err-rules" aria-live="polite"></span>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+                        <button type="reset" class="btn btn-dark">Очистить форму</button>
+                    </div>
+                </form>
+
+                <!-- Форма 2: Тематическая анкета -->
+                <form id="survey" class="styled-form survey-form" action="#" method="post">
+                    <h2 class="form-heading">Тематическая анкета: «Профиль в Midnight Channel»</h2>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="nickname">Кодовое имя в команде</label>
+                            <input type="text" id="nickname" name="nickname" placeholder="Например, Leader">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="personaName">Любимая Персона</label>
+                            <input type="text" id="personaName" name="personaName" placeholder="Например, Izanagi">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="favLocation">Любимая локация в Инабе</label>
+                            <input type="text" id="favLocation" name="favLocation" placeholder="Junes / Самегава">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="hoursPlayed">Часов проведено в игре</label>
+                            <input type="number" id="hoursPlayed" name="hoursPlayed" min="1" max="500" placeholder="80">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="rating">Оценка саундтрека (1–10)</label>
+                            <input type="number" id="rating" name="rating" min="1" max="10" placeholder="10">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="favTrack">Любимый жанр / тип сцены</label>
+                            <select id="favTrack" name="favTrack">
+                                <option value="">-- Выберите вариант --</option>
+                                <option value="daily">Повседневность в Инабе</option>
+                                <option value="investigation">Детективное расследование</option>
+                                <option value="tv">Бои внутри ТВ-мира</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <span class="field-label">Когда вы чаще смотрите Midnight Channel?</span>
+                            <div class="inline-options">
+                                <label class="option-label">
+                                    <input type="radio" name="watchTime" value="rain" checked> В дождливую полночь
+                                </label>
+                                <label class="option-label">
+                                    <input type="radio" name="watchTime" value="fog"> Когда опускается туман
+                                </label>
+                                <label class="option-label">
+                                    <input type="radio" name="watchTime" value="any"> В любое время
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <span class="field-label">Любимые активности (можно несколько)</span>
+                            <div class="inline-options">
+                                <label class="option-label">
+                                    <input type="checkbox" name="activities" value="social"> Социальные связи
+                                </label>
+                                <label class="option-label">
+                                    <input type="checkbox" name="activities" value="dungeons"> Исследование данжей
+                                </label>
+                                <label class="option-label">
+                                    <input type="checkbox" name="activities" value="ost"> Прослушивание OST
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-field form-field-full">
+                            <label for="comment">Дополнительный комментарий</label>
+                            <textarea
+                                id="comment"
+                                name="comment"
+                                rows="4"
+                                placeholder="Напишите пару слов о любимом моменте или персонаже..."
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Отправить анкету</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© 2026 Inaba Investigation Archive. Учебный проект (ЛПР №7).</p>
+            <p>Тема: Persona 4 — оптимизация CSS, изображений и HTML-форм.</p>
+        </div>
+    </footer>
+
+    <script src="form.js"></script>
+</body>
+</html>
